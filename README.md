@@ -1,18 +1,162 @@
-# React + Vite
+# Movies App con React (SPA)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- Autor: Ángela Lopez Oliva
+- Asignatura: Desarrollo Frontend con Frameworks (React)
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Descripción
 
-## React Compiler
+Este proyecto consiste en el desarrollo de una aplicación web de películas utilizando React como Single Page Application (SPA).
+La aplicación permite a los usuarios explorar películas populares, consultar detalles y realizar búsquedas mediante navegación en el cliente.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+A diferencia de la versión SSR, esta implementación utiliza renderizado en el cliente (Client-Side Rendering) junto con React Router para gestionar las rutas.
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* Visualización de películas populares
+* Búsqueda de películas por título
+* Página de detalle de cada película
+* Navegación entre páginas mediante React Router
+* Consumo de API externa (The Movie Database - TMDB)
+
+---
+
+## Tecnologías utilizadas
+
+* React
+* React Router DOM
+* Vite
+* JavaScript (ES6+)
+* Fetch API
+* CSS
+* TMDB API
+
+---
+
+## Estructura del proyecto
+
+```bash id="spa1"
+src/
+│
+├── pages/
+│   ├── Home.jsx
+│   ├── MovieDetail.jsx
+│   └── Search.jsx
+│
+├── components/
+│   └── MovieCard.jsx
+│
+├── services/
+│   └── api.js
+│
+├── App.jsx
+├── main.jsx
+└── App.css
+```
+
+---
+
+## API utilizada
+
+Se ha utilizado la API de The Movie Database (TMDB):
+
+https://www.themoviedb.org/
+
+Para su uso es necesario:
+
+1. Crear una cuenta
+2. Obtener una API Key
+3. Añadirla en `services/api.js`
+
+
+---
+
+## Instalación
+
+```bash id="spa3"
+npm install
+```
+
+---
+
+## Ejecución del proyecto
+
+```bash id="spa4"
+npm run dev
+```
+
+Abrir en el navegador:
+
+```bash id="spa5"
+http://localhost:5173
+```
+
+---
+
+## Uso de la aplicación
+
+* `/` → Muestra películas populares
+* `/search` → Permite buscar películas
+* `/movie/:id` → Muestra el detalle de una película
+
+---
+
+## Navegación con React Router
+
+La aplicación utiliza React Router DOM para gestionar las rutas en el cliente:
+
+* BrowserRouter para envolver la aplicación
+* Routes y Route para definir las páginas
+* useParams para obtener parámetros dinámicos
+* Link y NavLink para navegación
+
+Ejemplo:
+
+```jsx id="spa6"
+<Route path="/movie/:id" element={<MovieDetail />} />
+```
+
+---
+
+## Renderizado en cliente (SPA)
+
+Este proyecto utiliza renderizado en cliente, lo que implica:
+
+* Uso de useEffect para obtener datos
+* Actualización dinámica de la interfaz sin recargar la página
+* Navegación fluida entre vistas
+
+Ejemplo:
+
+```jsx id="spa7"
+useEffect(() => {
+  getPopularMovies().then((data) => setMovies(data.results));
+}, []);
+```
+
+---
+
+## Decisiones técnicas
+
+* Separación de lógica en `services/api.js`
+* Uso de componentes reutilizables (`MovieCard`)
+* Organización en carpetas por tipo (pages, components, services)
+* Uso de rutas dinámicas para el detalle de películas
+
+
+---
+
+## Notas
+
+Este proyecto cumple con los requisitos de la práctica:
+
+* Uso de React
+* Implementación de rutas con React Router
+* Navegación entre páginas
+* Consumo de API externa
+* Renderizado en cliente (SPA)
+
+---
