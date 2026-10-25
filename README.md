@@ -24,6 +24,36 @@ A diferencia de la versión SSR, esta implementación utiliza renderizado en el 
 
 ---
 
+## Capturas de pantalla
+
+### Inicio: películas populares (`/`)
+
+Listado de las películas más populares obtenidas de TMDB. Cada tarjeta enlaza a su página de detalle.
+
+![Página de inicio con películas populares](docs/screenshots/home.png)
+
+### Búsqueda de películas (`/search`)
+
+Formulario de búsqueda por título; los resultados se muestran con el mismo componente `MovieCard`.
+
+![Búsqueda de películas por título](docs/screenshots/search.png)
+
+### Detalle de una película (`/movie/:id`)
+
+Póster, sinopsis, calificación, fecha de estreno y duración, obtenidos a partir del `id` de la ruta con `useParams`.
+
+![Detalle de una película](docs/screenshots/detail.png)
+
+### Vista móvil
+
+La interfaz se adapta a pantallas pequeñas.
+
+<p align="center">
+  <img src="docs/screenshots/home-mobile.png" alt="Vista móvil de la página de inicio" width="300">
+</p>
+
+---
+
 ## Tecnologías utilizadas
 
 * React
